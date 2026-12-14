@@ -110,18 +110,24 @@ def main():
 
     token = get_token()
 
-    existing = []
+    # There is NO root query that lists a service's volumes (Query exposes only
+    # `volumeInstance(id:)`, and ServiceInstance has no `volumeMounts` field).
+    # The authoritative source is the latest deployment's meta.
+    mounted = []
     try:
-        vols = gql("query($p:String!){ project(id:$p){ volumes{ id name } } }",
-                   {"p": args.project}, token)
-        existing = (vols.get("project") or {}).get("volumes") or []
+        node = latest_deployment(gql(DEPLOYMENTS, {"p": args.project,
+                                                   "e": args.environment,
+                                                   "s": args.service}, token))
+        mounted = ((node or {}).get("meta") or {}).get("volumeMounts") or []
     except Exception as exc:
-        print(f"[warn] could not list volumes: {exc}")
+        print(f"[warn] could not read deployment meta: {exc}")
 
-    if existing:
-        print(f"[skip] volume already present: {existing}")
-    elif args.dry_run:
+    if mounted:
+        print(f"[skip] service already has volume(s) at {mounted} - nothing to do")
+        return
+    if args.dry_run:
         print(f"[dry-run] would volumeCreate mountPath={args.mount_path} serviceId={args.service}")
+        print("[dry-run] would trigger serviceInstanceDeploy")
         return
     else:
         # NOTE: VolumeCreateInput has NO "name" field - passing it makes the
@@ -133,10 +139,6 @@ def main():
             "mountPath": args.mount_path,
         }}, token)
         print(f"[ok] volume created: {data.get('volumeCreate')}")
-
-    if args.dry_run:
-        print("[dry-run] would trigger serviceInstanceDeploy")
-        return
 
     gql(DEPLOY, {"e": args.environment, "s": args.service, "c": args.commit_sha}, token)
     print("[..] deploy triggered, waiting for terminal status")
