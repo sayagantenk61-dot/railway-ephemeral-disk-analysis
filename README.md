@@ -359,3 +359,45 @@ RAM **tidak** ikut naik. `serviceInstanceLimitsUpdate` tetap di-cap plan
 (`max 2 vCPU / 1 GB`), dan swap tidak mungkin (`memory.swap.max = 0`,
 `/sys/fs/cgroup` read-only, `CapEff=0x800405fb`).
 
+## 12. Applied in production: ARTEX on the 2.9 TB overlay
+
+The recipe was executed for real with a fresh Railway workspace token, to
+move the ARTEX console off a 25 GB rootfs onto the big overlay.
+
+```
+project : vps-overlay-2tb   345177aa-2037-4b34-aefd-eddd45c2dc06
+service : artex             1dee32e8-92ad-4e1f-83a1-55e90f77462d
+volume  : f0661446-5787-434b-8d3b-5c8848ef2088   mountPath /root
+domain  : https://artex-production-804ef770.up.railway.app
+image   : sayagantenk61-dot/artex-vps-2tb (public, Dockerfile + entrypoint)
+```
+
+Deployment meta right after the attach - the VM runtime is off:
+
+```json
+{"deployRuntime": null, "volumeMounts": ["/root"], "vmFlagRemoved": {"feature": "volume"}}
+```
+
+Inside the container (via the ttyd shell):
+
+```
+$ df -h / /root
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T 1019G  1.9T  35% /
+/dev/zd11392    434M  164K  424M   1% /root
+$ cat /sys/fs/cgroup/memory.max
+999997440
+$ psql -h 127.0.0.1 -U artex -d artex -tAc 'select version();'
+PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+```
+
+Same conclusion as the probes: **one volume attach on the service** turns
+`/proc/self/fd/NN 25G ext4` into `overlay 2.9T`, RAM stays at ~1 GB, and the
+volume itself stays small (434 MB) - it is a switch, not the storage.
+
+One practical note discovered while deploying: a Hobby plan allows **one
+service domain per service**, so the panel and the operator shell were merged
+behind a single domain (`/` -> ARTEX panel, `/ttyd` -> ttyd) by a small
+path-routing TCP relay. ARTEX itself listens on an internal port (8789) and
+the relay owns the public port (8787).
+
