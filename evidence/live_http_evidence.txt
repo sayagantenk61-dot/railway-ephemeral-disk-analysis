@@ -1,0 +1,45 @@
+=== ctl-A (diskprobe-ctl-a-production) ===
+=== PROBE 2026-12-14T13:36:42Z ===
+--- df -h ---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  1.1T  1.9T  37% /
+overlay         2.9T  1.1T  1.9T  37% /
+--- stat -f / ---
+  File: "/"
+    ID: 1e558064cd1ba7b1 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 488737922  Available: 488733826
+Inodes: Total: 396804096  Free: 372088157
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1291774/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1291773/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1213157/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1291775/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1291775/work,uuid=on 0 0
+--- cgroup io.max (disk quota) ---
+230:12656 rbps=70000000 wbps=70000000 riops=3000 wiops=3000
+--- cgroup memory.max (ram quota) ---
+999997440
+--- hostname ---
+1a7b9fa7c2f1
+=== END PROBE ===
+
+
+=== ctl-B (diskprobe-ctl-b-production) ===
+=== PROBE 2026-12-14T13:33:02Z ===
+--- df -h ---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  991G  1.9T  34% /
+/dev/zd10752    434M  152K  424M   1% /root
+--- stat -f / ---
+  File: "/"
+    ID: da1dbc5c890ed0a4 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 508695889  Available: 508691793
+Inodes: Total: 396804096  Free: 375726971
+--- mount root ---
+/dev/zd10752 /root ext4 rw,relatime,discard,stripe=8192 0 0
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/654775/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/654774/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/593698/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/654776/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/654776/work,uuid=on 0 0
+--- cgroup io.max (disk quota) ---
+230:10752 rbps=70000000 wbps=70000000 riops=3000 wiops=3000
+--- cgroup memory.max (ram quota) ---
+999997440
+--- hostname ---
+4a926735714c
+=== END PROBE ===

@@ -1,0 +1,37 @@
+Booting VM for replica 1
+=== DISKPROBE BEGIN ===
+--- df -h ---
+Filesystem        Size  Used Avail Use% Mounted on
+/proc/self/fd/26   25G  126M   25G   1% /
+shm                62M     0   62M   0% /dev/shm
+tmpfs              47M  4.0K   47M   1% /run
+/dev/root         488M  222M  231M  50% /usr/bin/gh
+--- df -h / ---
+Filesystem        Size  Used Avail Use% Mounted on
+/proc/self/fd/26   25G  126M   25G   1% /
+--- df -i / ---
+Filesystem        Inodes IUsed   IFree IUse% Mounted on
+/proc/self/fd/26 1638400  3457 1634943    1% /
+--- stat -f / ---
+  File: "/"
+    ID: 0        Namelen: 255     Type: ext2/ext3
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 6450797    Free: 6418544    Available: 6414448
+Inodes: Total: 1638400    Free: 1634943
+--- overlay mount opts ---
+/proc/self/fd/26 / ext4 rw,relatime 0 0
+--- lsblk ---
+NAME   SIZE TYPE MOUNTPOINTS
+zram0  256M disk [SWAP]
+vda    512M disk /usr/bin/gh
+                 /usr/bin/railway
+vdb     28M disk 
+vdc     25G disk /
+--- cgroup v2 controllers ---
+cpuset cpu io memory pids
+--- cgroup subtree ---
+--- hostname ---
+rep-0f4be893-2fdf7d48def9-0-0
+--- date ---
+2026-12-14T13:07:44Z
+=== DISKPROBE END ===

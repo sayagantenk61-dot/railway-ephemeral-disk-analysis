@@ -1,0 +1,42 @@
+{
+  "live_vps_old": {
+    "host": "vps-production-07a5349b.up.railway.app (ttyd/8080) -> VPS lama vps-production-d6f3a078",
+    "df": "overlay 2.9T 926G 2.0T 32% /",
+    "volume": "/dev/zd9280 434M ext4 /root",
+    "mount": "overlay on / type overlay (lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614336/fs:...)",
+    "memory_max": "999997440 (1 GB cgroup v2)",
+    "io_max": "(tidak ada = tidak ada kuota disk)",
+    "write_test": "dd 30 GiB -> 21 GB tertulis sebelum disconnect, df naik 933G->953G"
+  },
+  "control_probe_new_ws": {
+    "deployRuntime": "vm",
+    "volumeMounts": [],
+    "df": "/proc/self/fd/26 25G (ext4, bind-mount VM)",
+    "log": "Booting VM for replica 1"
+  },
+  "control_probe_same_ws_as_old_vps": {
+    "deployRuntime": "vm",
+    "volumeMounts": [],
+    "df": "/proc/self/fd/15 25G",
+    "note": "probe identik di project yang SAMA dengan VPS 2.9T -> tetap 25G"
+  },
+  "after_volume_attached": {
+    "deployRuntime": null,
+    "volumeMounts": [
+      "/root"
+    ],
+    "vmFlagRemoved": {
+      "feature": "volume"
+    },
+    "df": "overlay 2.9T 1.2T 1.7T 42% /",
+    "volume": "/dev/zd19472 ext4 /root",
+    "io_max": "230:19472 rbps=70000000 wbps=70000000 riops=3000 wiops=3000 (kuota hanya utk device volume)",
+    "log": "Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/..."
+  },
+  "after_volume_deleted": {
+    "deployRuntime": null,
+    "volumeMounts": [],
+    "df": "overlay 2.9T 1.2T 1.7T 42% /",
+    "note": "sticky: sekali di-legacy stacker, deploy berikutnya tetap legacy"
+  }
+}

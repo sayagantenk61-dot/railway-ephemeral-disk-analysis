@@ -1,0 +1,37 @@
+{
+  "experiment": "CONTROLLED A/B — same workspace, same project (artex-lab), same image, same commit",
+  "commit": "6ae8997c2d96b501d15a58f09e702f07482ce120",
+  "A_no_volume": {
+    "service": "diskprobe-ctl-a",
+    "service_id": "bafa9fe1-a867-4511-8ffa-16cc87d7c486",
+    "domain": "diskprobe-ctl-a-production.up.railway.app",
+    "deployRuntime": "vm",
+    "volumeMounts": [],
+    "vmFlagRemoved": null,
+    "df": "/proc/self/fd/25   25G  252M   25G   2% /",
+    "mount": "/proc/self/fd/25 / ext4 rw,relatime 0 0",
+    "stat_f": "Blocks: Total: 6450797  (≈25 GB)",
+    "cgroup_io_max": "(kosong = tidak ada kuota disk)",
+    "cgroup_memory_max": "999997440"
+  },
+  "B_with_volume": {
+    "service": "diskprobe-ctl-b",
+    "service_id": "3052e779-a7c2-415b-b5da-780df927b983",
+    "domain": "diskprobe-ctl-b-production.up.railway.app",
+    "volume_id": "c08a6172-88e7-444a-825a-77937355149f",
+    "mount_path": "/root",
+    "deployRuntime": null,
+    "volumeMounts": [
+      "/root"
+    ],
+    "vmFlagRemoved": {
+      "feature": "volume"
+    },
+    "df": "overlay         2.9T  991G  1.9T  34% /  +  /dev/zd10752  434M  152K  424M  1% /root",
+    "mount": "overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/654775/fs:...",
+    "stat_f": "Blocks: Total: 768466466  (≈2.9 TB)",
+    "cgroup_io_max": "230:10752 rbps=70000000 wbps=70000000 riops=3000 wiops=3000  (hanya device volume, bukan root overlay)",
+    "cgroup_memory_max": "999997440"
+  },
+  "verdict": "Volume persisten = satu-satunya variabel. Volume -> Railway cabut flag VM -> legacy container stacker -> rootfs jadi overlayfs di disk host node (~2.9 TB, tanpa kuota). Tanpa volume -> VM runtime -> disk privat 25 GB."
+}

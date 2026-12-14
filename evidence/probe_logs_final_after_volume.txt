@@ -1,0 +1,20 @@
+Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/bb8d53ff-17b6-4b6f-a502-bc122c53b611/vol_6l0f12ak0hphl9d7
+=== PROBE BEGIN ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         1.9T  852G  1.1T  44% /
+Filesystem        Inodes    IUsed     IFree IUse% Mounted on
+overlay        262144000 22186384 239957616    9% /
+  File: "/"
+    ID: 608b8a8a3cdc8681 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 507584356  Free: 284342024  Available: 284337928
+Inodes: Total: 262144000  Free: 239957616
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1739063/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1739040/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1722502/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1739064/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1739064/work,uuid=on 0 0
+2888 85245 230:19472 / /root rw,relatime - ext4 /dev/zd19472 rw,discard,stripe=8192
+2893 85245 0:231 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+3296 85245 0:275 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+--- cgroup ---
+999997440
+230:19472 rbps=70000000 wbps=70000000 riops=3000 wiops=3000
+=== PROBE END ===
+Starting Container

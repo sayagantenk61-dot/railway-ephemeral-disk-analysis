@@ -1,0 +1,19 @@
+=== PROBE 2026-12-14T13:30:55Z ===
+--- df -h ---
+Filesystem        Size  Used Avail Use% Mounted on
+/proc/self/fd/25   25G  252M   25G   2% /
+/proc/self/fd/25   25G  252M   25G   2% /
+--- stat -f / ---
+  File: "/"
+    ID: 0        Namelen: 255     Type: ext2/ext3
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 6450797    Free: 6386289    Available: 6382193
+Inodes: Total: 1638400    Free: 1632939
+--- mount root ---
+/proc/self/fd/25 / ext4 rw,relatime 0 0
+--- cgroup io.max (disk quota) ---
+--- cgroup memory.max (ram quota) ---
+999997440
+--- hostname ---
+rep-ae66c8eb-e5a45f519341-0-0
+=== END PROBE ===

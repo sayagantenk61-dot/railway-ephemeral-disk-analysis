@@ -1,0 +1,101 @@
+Blocks: Total: 768466466  Free: 450342144  Available: 450338048
+Inodes: Total: 396804096  Free: 370354050
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653297/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653296/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/641338/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/work,uuid=on 0 0
+--- cgroup disk io.max ---
+--- cgroup memory.max ---
+999997440
+--- hostname ---
+710a6fce4edb
+=== END PROBE ===
+/usr/bin/python3: Error while finding module specification for 'http.server' (ModuleNotFoundError: No module named 'http')
+=== PROBE 2026-12-14T13:24:06Z ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  1.2T  1.7T  42% /
+--- stat -f / ---
+  File: "/"
+    ID: a9c32d08e9256293 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 450342133  Available: 450338037
+Inodes: Total: 396804096  Free: 370354051
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653297/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653296/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/641338/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/work,uuid=on 0 0
+--- cgroup disk io.max ---
+--- cgroup memory.max ---
+999997440
+--- hostname ---
+710a6fce4edb
+=== END PROBE ===
+/usr/bin/python3: Error while finding module specification for 'http.server' (ModuleNotFoundError: No module named 'http')
+=== PROBE 2026-12-14T13:24:07Z ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  1.2T  1.7T  42% /
+--- stat -f / ---
+  File: "/"
+    ID: a9c32d08e9256293 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 450342126  Available: 450338030
+Inodes: Total: 396804096  Free: 370354050
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653297/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653296/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/641338/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/work,uuid=on 0 0
+--- cgroup disk io.max ---
+--- cgroup memory.max ---
+999997440
+--- hostname ---
+710a6fce4edb
+=== END PROBE ===
+/usr/bin/python3: Error while finding module specification for 'http.server' (ModuleNotFoundError: No module named 'http')
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 450342092  Available: 450337996
+Inodes: Total: 396804096  Free: 370354049
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653297/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653296/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/641338/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/work,uuid=on 0 0
+--- cgroup disk io.max ---
+--- cgroup memory.max ---
+999997440
+--- hostname ---
+710a6fce4edb
+=== END PROBE ===
+/usr/bin/python3: Error while finding module specification for 'http.server' (ModuleNotFoundError: No module named 'http')
+=== PROBE 2026-12-14T13:24:08Z ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  1.2T  1.7T  42% /
+--- stat -f / ---
+  File: "/"
+    ID: a9c32d08e9256293 Namelen: 255     Type: overlayfs
+=== PROBE 2026-12-14T13:24:09Z ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  1.2T  1.7T  42% /
+--- stat -f / ---
+  File: "/"
+    ID: a9c32d08e9256293 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 450342082  Available: 450337986
+Inodes: Total: 396804096  Free: 370354048
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653297/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653296/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/641338/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/work,uuid=on 0 0
+--- cgroup disk io.max ---
+--- cgroup memory.max ---
+999997440
+--- hostname ---
+710a6fce4edb
+=== END PROBE ===
+/usr/bin/python3: Error while finding module specification for 'http.server' (ModuleNotFoundError: No module named 'http')
+=== PROBE 2026-12-14T13:24:10Z ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         2.9T  1.2T  1.7T  42% /
+--- stat -f / ---
+  File: "/"
+    ID: a9c32d08e9256293 Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 450342049  Available: 450337953
+Inodes: Total: 396804096  Free: 370354033
+--- mount root ---
+overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653297/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653296/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/641338/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/653298/work,uuid=on 0 0
+--- cgroup disk io.max ---
+--- cgroup memory.max ---
+999997440
+--- hostname ---
+710a6fce4edb
+=== END PROBE ===
+/usr/bin/python3: Error while finding module specification for 'http.server' (ModuleNotFoundError: No module named 'http')

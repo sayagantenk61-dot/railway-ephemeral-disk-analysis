@@ -1,0 +1,35 @@
+{
+  "note": "ctl-A sebelum attach volume: deployRuntime=vm, volumeMounts=[], df -h / = /proc/self/fd/25 25G ext4",
+  "ctl_a_BEFORE_volume": {
+    "deployRuntime": "vm",
+    "volumeMounts": [],
+    "vmFlagRemoved": null,
+    "df_h_root": "/proc/self/fd/25  25G  252M  25G  2% /",
+    "mount_root": "/proc/self/fd/25 / ext4 rw,relatime",
+    "source": "probe_control_ab.py run 2 (/tmp/ctl_ab2.log) + deployment logs"
+  },
+  "ctl_a_AFTER_volume": {
+    "deployRuntime": null,
+    "volumeMounts": [
+      "/data"
+    ],
+    "vmFlagRemoved": {
+      "feature": "volume"
+    },
+    "df_h_root": "overlay  2.9T  1.1T  1.9T  37% /",
+    "mount_root": "overlay / overlay rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1291774/fs:...",
+    "deployment": "18a273bb-1a22-4a42-a7de-0dce35de5878 -> SUCCESS",
+    "applied_by": "findings/attach_volume_for_big_overlay.py"
+  },
+  "ctl_b_CONTROL_always_with_volume": {
+    "deployRuntime": null,
+    "volumeMounts": [
+      "/root"
+    ],
+    "vmFlagRemoved": {
+      "feature": "volume"
+    },
+    "df_h_root": "overlay  2.9T  991G  1.9T  34% /",
+    "volume_device": "/dev/zd10752  434M  ext4  /root"
+  }
+}

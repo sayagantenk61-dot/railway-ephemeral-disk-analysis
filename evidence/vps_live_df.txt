@@ -1,0 +1,32 @@
+
+/bin/bash (e70f86347d1a)
+root@e70f86347d1a:/# echo '=== df -h (live, VPS lama vps-production-d6f3a078 / service vps) ==='; df -h; echo '=== stat -f / ==='; stat -f /; echo '=== mount | overlay+volumes ==='; mount | grep -E 'overlay|/dev/zd'; echo '=== /proc/self/mountinfo root ==='; grep ' / / ' /proc/self/mountinfo; echo '=== cgroup memory.max (RAM limit) ==='; cat /sys/fs/cgroup/memory.max; echo '=== cgroup disk quota? ==='; ls /sys/fs/cgroup/ | grep -iE 'io|disk' ; cat /sys/fs/cgroup/io.max 2>/dev/null || echo '(no io.max -> no disk quota)'; echo '=== END EVIDENCE ==='
+=== df -h (live, VPS lama vps-production-d6f3a078 / service vps) ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/zd9280     434M  3.8M  420M   1% /root
+tmpfs            64M     0   64M   0% /dev
+tmpfs            33G  3.4G   29G  11% /etc/hosts
+shm              62M     0   62M   0% /dev/shm
+overlay         2.9T  933G  2.0T  32% /
+=== stat -f / ===
+  File: "/"
+    ID: 5240948eb10d618b Namelen: 255     Type: overlayfs
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 768466466  Free: 524095158  Available: 524091062
+Inodes: Total: 396804096  Free: 377425761
+=== mount | overlay+volumes ===
+/dev/zd9280 on /root type ext4 (rw,relatime,discard,stripe=8192)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614336/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614335/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614334/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614333/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614332/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614331/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614330/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614329/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614328/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614327/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/569603/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614340/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614340/work,uuid=on)
+=== /proc/self/mountinfo root ===
+53660 33509 0:616 / / rw,relatime - overlay overlay rw,lowerdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614336/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614335/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614334/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614333/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614332/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614331/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614330/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614329/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614328/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614327/fs:/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/569603/fs,upperdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614340/fs,workdir=/var/lib/containers/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/614340/work,uuid=on
+=== cgroup memory.max (RAM limit) ===
+999997440
+=== cgroup disk quota? ===
+cpuset.cpus.partition
+io.max
+io.pressure
+io.stat
+io.weight
+230:9280 rbps=70000000 wbps=70000000 riops=3000 wiops=3000
+=== END EVIDENCE ===
+root@e70f86347d1a:/# 

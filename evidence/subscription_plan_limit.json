@@ -1,0 +1,254 @@
+{
+  "owner-vps-ubuntu": {
+    "project": {
+      "id": "77a0c628-569e-471d-a251-0f765665f28d",
+      "name": "vps-ubuntu",
+      "subscriptionType": "trial",
+      "subscriptionPlanLimit": {
+        "includedUsageDollars": 5,
+        "projects": 2,
+        "project": {
+          "members": 3,
+          "services": 5
+        },
+        "volumes": {
+          "defaultSizeMB": 500,
+          "maxSizeMB": 500,
+          "maxPerProject": 3,
+          "maxBackupsCount": 0,
+          "maxBackupsUsagePercent": 0
+        },
+        "containers": {
+          "cpu": 2,
+          "cpuDescription": "2 vCPU",
+          "maxCpuDescription": "2 vCPU",
+          "memoryBytes": 1000000000,
+          "memoryDescription": "1 GB",
+          "maxMemoryDescription": "1 GB",
+          "diskBytes": 1000000000,
+          "diskDescription": "1 GB",
+          "pidLimit": 1000,
+          "volumeIopsLimit": 3000,
+          "volumeBpsLimit": 70000000,
+          "maxRestartPolicyRetries": 10
+        },
+        "builds": {
+          "concurrent": 3,
+          "timeout": {
+            "soft": 10,
+            "hard": 20
+          },
+          "maxImageSizeBytes": 4000000000,
+          "vm": {
+            "cpu": 4,
+            "memoryBytes": 25769803776,
+            "diskBytes": 34359738368
+          },
+          "cacheRetentionClass": 2
+        },
+        "deploys": {
+          "replicas": 2
+        },
+        "observability": {
+          "logRetentionDays": 7
+        },
+        "networking": {
+          "customDomains": 1,
+          "emailForwardingAliases": 1,
+          "serviceDomains": 2,
+          "tcpProxies": 3,
+          "edgeRules": 0,
+          "httpReqPerSecPerHost": 10000,
+          "httpReqPerSecPerHostBurst": 25000,
+          "httpResponseTimeoutSeconds": 900,
+          "tcpConnectionsPerSecPerHost": 500,
+          "tcpActiveConnectionsPerHost": 10000
+        },
+        "apiTokens": {
+          "pointsToConsume": 100
+        },
+        "buckets": {
+          "maxPerProject": 3,
+          "workspaceMaxStorageBytes": 50000000000
+        },
+        "sandboxes": {
+          "maxRunningPerEnvironment": 10,
+          "maxCheckpointsPerEnvironment": 1000,
+          "defaultIdleTimeoutMinutes": 5,
+          "maxIdleTimeoutMinutes": 5,
+          "allowNeverIdleTimeout": false
+        },
+        "auditLogs": {
+          "retentionDays": 2
+        },
+        "automations": {
+          "maxPerWorkspace": 10,
+          "maxTriggersPerAutomation": 2
+        },
+        "agent": {
+          "defaultUsageLimitCents": 500
+        },
+        "vms": {
+          "cpu": 2,
+          "memoryBytes": 2000000000,
+          "sandboxDefaultCpu": 2,
+          "sandboxDefaultMemoryBytes": 2000000000
+        },
+        "rateLimits": {
+          "cloudAgentCreate": {
+            "max": 50,
+            "windowSeconds": 86400
+          },
+          "projectCreate": {
+            "max": 1,
+            "windowSeconds": 30
+          },
+          "environmentCreate": {
+            "max": 1,
+            "windowSeconds": 30
+          },
+          "volumeCreate": {
+            "max": 1,
+            "windowSeconds": 30
+          }
+        }
+      },
+      "environments": {
+        "edges": [
+          {
+            "node": {
+              "id": "47e30854-6cb0-4e7b-ba13-52426079b373",
+              "name": "production"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "artex-lab-new": {
+    "project": {
+      "id": "f34c5589-797c-4fd1-887a-532e3deb7788",
+      "name": "artex-lab",
+      "subscriptionType": "trial",
+      "subscriptionPlanLimit": {
+        "includedUsageDollars": 5,
+        "projects": 2,
+        "project": {
+          "members": 3,
+          "services": 5
+        },
+        "volumes": {
+          "defaultSizeMB": 500,
+          "maxSizeMB": 500,
+          "maxPerProject": 3,
+          "maxBackupsCount": 0,
+          "maxBackupsUsagePercent": 0
+        },
+        "containers": {
+          "cpu": 2,
+          "cpuDescription": "2 vCPU",
+          "maxCpuDescription": "2 vCPU",
+          "memoryBytes": 1000000000,
+          "memoryDescription": "1 GB",
+          "maxMemoryDescription": "1 GB",
+          "diskBytes": 1000000000,
+          "diskDescription": "1 GB",
+          "pidLimit": 1000,
+          "volumeIopsLimit": 3000,
+          "volumeBpsLimit": 70000000,
+          "maxRestartPolicyRetries": 10
+        },
+        "builds": {
+          "concurrent": 3,
+          "timeout": {
+            "soft": 10,
+            "hard": 20
+          },
+          "maxImageSizeBytes": 4000000000,
+          "vm": {
+            "cpu": 4,
+            "memoryBytes": 25769803776,
+            "diskBytes": 34359738368
+          },
+          "cacheRetentionClass": 2
+        },
+        "deploys": {
+          "replicas": 2
+        },
+        "observability": {
+          "logRetentionDays": 7
+        },
+        "networking": {
+          "customDomains": 1,
+          "emailForwardingAliases": 1,
+          "serviceDomains": 2,
+          "tcpProxies": 3,
+          "edgeRules": 0,
+          "httpReqPerSecPerHost": 10000,
+          "httpReqPerSecPerHostBurst": 25000,
+          "httpResponseTimeoutSeconds": 900,
+          "tcpConnectionsPerSecPerHost": 500,
+          "tcpActiveConnectionsPerHost": 10000
+        },
+        "apiTokens": {
+          "pointsToConsume": 100
+        },
+        "buckets": {
+          "maxPerProject": 3,
+          "workspaceMaxStorageBytes": 50000000000
+        },
+        "sandboxes": {
+          "maxRunningPerEnvironment": 10,
+          "maxCheckpointsPerEnvironment": 1000,
+          "defaultIdleTimeoutMinutes": 5,
+          "maxIdleTimeoutMinutes": 5,
+          "allowNeverIdleTimeout": false
+        },
+        "auditLogs": {
+          "retentionDays": 2
+        },
+        "automations": {
+          "maxPerWorkspace": 10,
+          "maxTriggersPerAutomation": 2
+        },
+        "agent": {
+          "defaultUsageLimitCents": 500
+        },
+        "vms": {
+          "cpu": 2,
+          "memoryBytes": 2000000000,
+          "sandboxDefaultCpu": 2,
+          "sandboxDefaultMemoryBytes": 2000000000
+        },
+        "rateLimits": {
+          "cloudAgentCreate": {
+            "max": 50,
+            "windowSeconds": 86400
+          },
+          "projectCreate": {
+            "max": 1,
+            "windowSeconds": 30
+          },
+          "environmentCreate": {
+            "max": 1,
+            "windowSeconds": 30
+          },
+          "volumeCreate": {
+            "max": 1,
+            "windowSeconds": 30
+          }
+        }
+      },
+      "environments": {
+        "edges": [
+          {
+            "node": {
+              "id": "788481fa-99d2-460c-8ec3-56f6ed6738c9",
+              "name": "production"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

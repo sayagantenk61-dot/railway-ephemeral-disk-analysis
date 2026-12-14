@@ -1,0 +1,101 @@
+[
+  {
+    "ws": "OLD-ubuntu-vps",
+    "project": "ubuntu-vps",
+    "service": "ubuntu-vps",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": null,
+    "vmImageDeploy": null,
+    "volumeMounts": [
+      "/root"
+    ],
+    "vmFlagRemoved": null,
+    "imageDigest": "sha256:8fe04d5ae07e1",
+    "commit": "d530571a9c"
+  },
+  {
+    "ws": "rairu-kun",
+    "project": "rairu-vps",
+    "service": "ubuntu-bot",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": null,
+    "vmImageDeploy": null,
+    "volumeMounts": [
+      "/data"
+    ],
+    "vmFlagRemoved": null,
+    "imageDigest": "sha256:849c087e14955",
+    "commit": ""
+  },
+  {
+    "ws": "NEW-artex-lab",
+    "project": "artex-lab",
+    "service": "diskprobe-new",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": "vm",
+    "vmImageDeploy": true,
+    "volumeMounts": [],
+    "vmFlagRemoved": null,
+    "imageDigest": "",
+    "commit": "2db5590f02"
+  },
+  {
+    "ws": "NEW-artex-lab",
+    "project": "artex-lab",
+    "service": "artex",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": "vm",
+    "vmImageDeploy": null,
+    "volumeMounts": [],
+    "vmFlagRemoved": null,
+    "imageDigest": "sha256:53dc120b87b45",
+    "commit": "13d9a85ed7"
+  },
+  {
+    "ws": "NEW-artex-lab",
+    "project": "artex-lab",
+    "service": "juiceshop",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": "vm",
+    "vmImageDeploy": true,
+    "volumeMounts": [],
+    "vmFlagRemoved": null,
+    "imageDigest": "sha256:4ad6595d7d216",
+    "commit": ""
+  },
+  {
+    "ws": "OWNER-vps-ubuntu",
+    "project": "vps-ubuntu",
+    "service": "diskprobe-old",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": "vm",
+    "vmImageDeploy": true,
+    "volumeMounts": [],
+    "vmFlagRemoved": null,
+    "imageDigest": "",
+    "commit": "2db5590f02"
+  },
+  {
+    "ws": "OWNER-vps-ubuntu",
+    "project": "vps-ubuntu",
+    "service": "vps",
+    "region": null,
+    "status": "SUCCESS",
+    "deployRuntime": null,
+    "vmImageDeploy": null,
+    "volumeMounts": [
+      "/root"
+    ],
+    "vmFlagRemoved": {
+      "feature": "volume"
+    },
+    "imageDigest": "sha256:5752a52f7b5d5",
+    "commit": "5c1e03d7e1"
+  }
+]
