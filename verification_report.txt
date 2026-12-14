@@ -1,0 +1,25 @@
+AD-HOC VERIFICATION — Railway ephemeral-disk investigation
+Timestamp : 2026-12-14T13:44:51Z
+Nature    : ad-hoc script, NOT a project test suite (no canonical test cmd in workspace)
+Verifier  : /home/container/.tmp/hermes-verify-ephemeral-disk.py (removed after run)
+Exit code : 0
+
+PASS 1  ast.parse clean on 19 python files
+PASS 2  attach tool sets a browser User-Agent (urllib default -> CF 1010)
+PASS 3  VOLUME_CREATE mutation has no `name` field in input
+PASS 4  volume input keys == {projectId, environmentId, serviceId, mountPath}
+PASS 5  input does NOT include name
+PASS 6  zero credential literals in findings tree
+PASS 7  attach tool --help exits 0 and lists --mount-path
+PASS 8  idempotent guard: volume already present -> [skip], no redeploy
+PASS 8b dry-run plans both steps and mutates nothing
+PASS 9  refuses to run without RAILWAY_TOKEN_FILE (never takes a token via argv)
+PASS 10 README.md local sha256 == GitHub main
+PASS 10 attach_volume_for_big_overlay.py local sha256 == GitHub main
+PASS 10 reproduce_ephemeral_disk.py local sha256 == GitHub main
+PASS 11 ctl-A live df / shows overlay ~2.9T
+PASS 11 ctl-B live df / shows overlay ~2.9T
+PASS 12 README covers root cause + evidence sections
+
+16/16 PASS
+
