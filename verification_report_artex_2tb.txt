@@ -1,0 +1,68 @@
+ARTEX on the 2.9 TB overlay - ad-hoc verification report
+
+Verifier: /home/container/.tmp/hermes-verify-<random>.py (temporary, deleted after the run)
+Scope: the five files changed in this turn (Dockerfile, entrypoint.sh, proxy_artex.py,
+       railway.json, deploy_artex_2tb.py) + the live result of that code in the
+       container + regression checks on the other services.
+This is an ad-hoc verification script, not a project test suite.
+
+Deployed commit: b950d44cfa02919e22f51bef9b2b3aa8361b41c9 (repo HEAD == origin/main == running image)
+
+== A. static: changed files ==
+[PASS] Dockerfile: base image ubuntu:24.04
+[PASS] Dockerfile: copies entrypoint + router
+[PASS] Dockerfile: exposes panel/router/shell ports
+[PASS] Dockerfile: no embedded credentials
+[PASS] entrypoint.sh: bash syntax
+[PASS] entrypoint.sh: ttyd served under /ttyd
+[PASS] entrypoint.sh: ARTEX bound to internal 8789
+[PASS] entrypoint.sh: router owns public 8787
+[PASS] entrypoint.sh: postgres tuned for 1 GB cgroup
+[PASS] entrypoint.sh: honours ARTEX_JWT_KEY_DIR
+[PASS] entrypoint.sh: no embedded credentials
+[PASS] proxy_artex.py: parses
+[PASS] proxy_artex.py: route_for() maps shell vs panel :: mismatched=[]
+[PASS] proxy_artex.py: upstream defaults
+[PASS] railway.json: valid JSON + dockerfile builder
+[PASS] railway.json: startCommand is the entrypoint
+[PASS] deploy_artex_2tb.py: parses
+[PASS] deploy_artex_2tb.py: token read from file, never argv
+[PASS] deploy_artex_2tb.py: attaches volume at /root
+[PASS] deploy_artex_2tb.py: sets ARTEX_* variables
+[PASS] deploy script pins JWT key dir to the persistent volume
+== B. secret hygiene ==
+[PASS] no Railway token material in the changed files :: []
+[PASS] credential files stored 0600 :: []
+[PASS] credential files present
+== C. published state ==
+[PASS] repo HEAD published (local == origin) :: b950d44cfa02 vs b950d44cfa02
+== D. live service ==
+[PASS] panel HTTP 200 :: code=200
+[PASS] panel serves ARTEX
+[PASS] setup page HTTP 200 :: code=200
+[PASS] shell requires auth (401) :: code=401
+[PASS] deployment SUCCESS :: SUCCESS
+[PASS] VM runtime disabled (deployRuntime null) :: None
+[PASS] volume mounted at /root :: ['/root']
+[PASS] not on the 25 GB VM runtime :: deployRuntime=None vmImageDeploy=None
+[PASS] deployed commit == repo HEAD :: b950d44cfa02
+== E. inside the container ==
+[PASS] shell reachable over ttyd :: ---- 1 root root 32 Dec 14 22:49 jwt.key -rw------- 1 root root 44 Dec 14 22:49 secret.key -- /dev/zd11392    434M  168K  424M   1% /root root@e221508112d0:/#  
+[PASS] rootfs is the big overlay (2.9T)
+[PASS] RAM cgroup still ~1 GB
+[PASS] PostgreSQL 16 answering
+[PASS] toolchain present: nuclei
+[PASS] toolchain present: httpx
+[PASS] toolchain present: katana
+[PASS] toolchain present: ffuf
+[PASS] toolchain present: dalfox
+[PASS] ARTEX data + cluster dirs on overlay
+[PASS] JWT secret.key persisted on the volume
+[PASS] volume itself is small (434 MB)
+== F. no regression on the other services ==
+[PASS] old ARTEX still up (200) :: code=200
+[PASS] Juice Shop still up (200) :: code=200
+[PASS] Novel Vault still up (200) :: code=200
+[PASS] vps shell still up (401) :: code=401
+
+RESULT 50/50 PASS
