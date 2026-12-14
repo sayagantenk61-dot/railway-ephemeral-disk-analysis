@@ -264,3 +264,98 @@ python3 probe_volume_test.py   # attach volume -> redeploy -> re-measure df
 ```
 
 Repo probe (public, isinya cuma Dockerfile pencetak `df`): `sayagantenk61-dot/railway-diskprobe`
+
+---
+
+## 11. Runbook lengkap — bikin VPS baru dari nol sampai overlay ~2.9 TB
+
+Bagian ini melengkapi recipe di §8 supaya repo ini cukup sendiri: dari service
+kosong sampai punya shell + disk besar. Langkah 1–4 = deploy VPS standar;
+langkah 5–6 = sakelar disk besar; langkah 7 = bukti.
+
+### 11.1 Dockerfile VPS (Ubuntu + SSH + web terminal)
+
+```dockerfile
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      openssh-server curl wget ca-certificates procps util-linux \
+    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /run/sshd \
+    && sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config \
+    && sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
+RUN curl -fsSL -o /usr/local/bin/ttyd \
+      https://github.com/tsl0922/ttyd/releases/latest/download/ttyd.x86_64 \
+    && chmod +x /usr/local/bin/ttyd
+EXPOSE 22 8080
+CMD ["/bin/bash","-c","sshd -D & exec ttyd --writable -i 0.0.0.0 -p ${PORT:-8080} -c root:${ROOT_PASSWORD:-railway} /bin/bash"]
+```
+
+Pitfalls yang sudah kena:
+- Railway meng-inject `PORT` — ttyd **wajib** bind ke `$PORT`, bukan 8080 hardcoded.
+- Template resmi `ubuntu-2404` buggy (`fastfetch` tidak ada di repo Ubuntu 24.04) — pakai Dockerfile sendiri.
+
+### 11.2 Deploy service dari repo publik
+
+```graphql
+serviceCreate(input:{ projectId:"<id>", environmentId:"<id>", name:"vps",
+                      source:{ repo:"<owner>/<repo>" } })
+serviceDomainCreate(input:{ environmentId:"<id>", serviceId:"<id>", targetPort:8080 })
+```
+
+- `source:{repo}` untuk repo **publik** jalan tanpa GitHub App.
+- Port 22 tidak bisa dibuka lewat GraphQL (tidak ada mutation TCP proxy) — shell masuk lewat ttyd di `:8080`.
+
+### 11.3 Set password root
+
+```graphql
+variableUpsert(input:{ projectId:"<id>", environmentId:"<id>",
+                       serviceId:"<id>", name:"ROOT_PASSWORD", value:"<pw>" })
+```
+
+### 11.4 Deploy pertama — di titik ini disk masih 25 GB
+
+Cek baseline dulu, jangan langsung percaya:
+
+```
+df -h /     ->  /proc/self/fd/NN   25G   ext4      (VM runtime)
+```
+
+### 11.5 Sakelar disk besar — attach volume lalu redeploy
+
+```bash
+export RAILWAY_TOKEN_FILE=/path/ke/token
+python3 attach_volume_for_big_overlay.py \
+  --project <project-id> --environment <env-id> \
+  --service <service-id> --mount-path /root
+```
+
+`--mount-path /root` = home persisten (kecil, ~434 MB–500 MB) **plus** overlay `/`
+besar. Pakai `/data` kalau mau pemisahan eksplisit. Script akan: baca
+`meta.volumeMounts` (skip kalau sudah ada) → `volumeCreate` → `serviceInstanceDeploy`
+→ tunggu terminal → cetak `deployRuntime` / `volumeMounts` / `vmFlagRemoved`.
+
+### 11.6 Verifikasi wajib setelah redeploy
+
+```
+df -h /                          ->  overlay  2.9T   ...   /      (legacy stacker)
+df -h /root                      ->  /dev/zdN  434M  ext4        (volume persisten)
+cat /sys/fs/cgroup/memory.max    ->  999997440                   (RAM tetap 1 GB)
+```
+
+Kalau `/` masih `/proc/self/fd/NN 25G` → volume belum kepakai, cek
+`meta.volumeMounts` di deployment terbaru; jangan asumsikan berhasil.
+
+### 11.7 Yang TIDAK berubah
+
+| | sebelum | sesudah volume |
+|---|---|---|
+| RAM (cgroup `memory.max`) | 999997440 (~953 MiB) | sama |
+| vCPU (`cpu.max`) | `200000 100000` (2 vCPU) | sama |
+| Disk `/` | 25 GB privat, ext4 | overlay host ~2.9 TB, tanpa quota |
+| Persisten | tidak ada | volume (max ~500 MB di trial) |
+
+RAM **tidak** ikut naik. `serviceInstanceLimitsUpdate` tetap di-cap plan
+(`max 2 vCPU / 1 GB`), dan swap tidak mungkin (`memory.swap.max = 0`,
+`/sys/fs/cgroup` read-only, `CapEff=0x800405fb`).
+
